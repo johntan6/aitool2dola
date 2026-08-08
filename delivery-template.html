@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Giao Diện Bàn Giao</title>
+    <!-- Phông chữ hiện đại Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Bạn có thể dễ dàng thay đổi màu sắc chủ đạo của thương hiệu tại đây */
+            --primary-color: #8b5cf6; 
+            --bg-dark: #09090e;
+            --bg-card: #0f0f1b;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 600px;
+            height: 650px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Thanh cấu hình API Key dành cho khách hàng */
+        .api-config-bar {
+            background: rgba(139, 92, 246, 0.1);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .api-config-bar:hover {
+            background: rgba(139, 92, 246, 0.2);
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .chat-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .chat-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: radial-gradient(circle at center, rgba(15, 15, 27, 0.3) 0%, rgba(9, 9, 14, 0.3) 100%);
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 0.85rem 1.25rem;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .message-ai {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            align-self: flex-start;
+            border-top-left-radius: 4px;
+        }
+
+        .message-user {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6d28d9 100%);
+            color: white;
+            align-self: flex-end;
+            border-top-right-radius: 4px;
+        }
+
+        .chat-input-bar {
+            padding: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.75rem 1.25rem;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+        }
+
+        .chat-send-btn {
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            padding: 0 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send-btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Hiệu ứng đang gõ (Typing Indicator) */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 8px 12px;
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--text-secondary);
+            border-radius: 50%;
+            animation: bounce 1.2s infinite ease-in-out;
+        }
+
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); opacity: 0.3; }
+            50% { transform: translateY(-4px); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <!-- Nhấp vào để cấu hình API Key -->
+        <div class="api-config-bar" onclick="configureApiKey()">
+            ⚙️ Cấu hình API Key của bạn (Click để cài đặt)
+        </div>
+        
+        <div class="chat-header">
+            <div class="status-dot"></div>
+            <div>
+                <div class="chat-title" id="bot-title">AI Assistant</div>
+                <div class="chat-subtitle" id="bot-subtitle">Hỗ trợ tự động trực tuyến</div>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="message message-ai">
+                Xin chào! Tôi đã sẵn sàng hỗ trợ. Hãy click vào dòng cấu hình màu tím phía trên để thiết lập API Key của bạn từ Google AI Studio (miễn phí) để bắt đầu sử dụng nhé!
+            </div>
+        </div>
+
+        <div class="chat-input-bar">
+            <input type="text" class="chat-input" id="user-input" placeholder="Nhập câu hỏi..." onkeypress="handleKeyPress(event)">
+            <button class="chat-send-btn" onclick="sendMessage()">Gửi</button>
+        </div>
+    </div>
+
+    <script>
+        // Lấy API key từ LocalStorage nếu có
+        let geminiApiKey = localStorage.getItem('delivery_gemini_key') || '';
+
+        // Cấu hình Prompt hệ thống mặc định (Khi bàn giao cho từng khách hàng, đoạn này sẽ được sửa tự động)
+        const systemPrompt = "Bạn là trợ lý AI thông minh chuyên nghiệp hỗ trợ khách hàng.";
+
+        function configureApiKey() {
+            const key = prompt("Vui lòng dán Gemini API Key của bạn vào đây (Lấy miễn phí tại Google AI Studio):", geminiApiKey);
+            if (key !== null) {
+                geminiApiKey = key.trim();
+                localStorage.setItem('delivery_gemini_key', geminiApiKey);
+                alert(geminiApiKey ? "Lưu API Key thành công! Giờ bạn có thể trò chuyện thực tế." : "Đã xóa API Key.");
+            }
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            const inputField = document.getElementById('user-input');
+            const messageText = inputField.value.trim();
+            if (!messageText) return;
+
+            // Hiển thị tin nhắn người dùng
+            appendMessage('user', messageText);
+            inputField.value = '';
+
+            // Kiểm tra API Key trước khi gọi dịch vụ
+            if (!geminiApiKey) {
+                appendMessage('ai', '⚠️ Vui lòng cấu hình API Key bằng cách nhấn vào thanh cấu hình màu tím phía trên để kích hoạt chatbot.');
+                return;
+            }
+
+            const loader = showLoader();
+
+            try {
+                // Gọi API Gemini miễn phí (Mô hình gemini-2.5-flash tốc độ cao)
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`;
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        contents: [
+                            { 
+                                role: 'user', 
+                                parts: [{ text: systemPrompt + "\n\nKhách hàng hỏi: " + messageText }] 
+                            }
+                        ]
+                    })
+                });
+
+                const data = await response.json();
+                loader.remove();
+
+                if (data.candidates && data.candidates[0].content.parts[0].text) {
+                    const reply = data.candidates[0].content.parts[0].text;
+                    appendMessage('ai', reply);
+                } else {
+                    appendMessage('ai', 'Không nhận được câu trả lời phù hợp từ AI. Vui lòng kiểm tra tính hợp lệ của API Key.');
+                }
+            } catch (error) {
+                if (loader) loader.remove();
+                appendMessage('ai', 'Đã xảy ra lỗi kết nối mạng hoặc lỗi máy chủ: ' + error.message);
+                console.error(error);
+            }
+        }
+
+        function appendMessage(sender, text) {
+            const chatMessages = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message message-${sender}`;
+            
+            // Định dạng xuống dòng và in đậm markdown cơ bản
+            let formatted = text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            msgDiv.innerHTML = formatted;
+            
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showLoader() {
+            const chatMessages = document.getElementById('chat-messages');
+            const loaderDiv = document.createElement('div');
+            loaderDiv.className = 'typing-indicator';
+            loaderDiv.id = 'loader';
+            for (let i = 0; i < 3; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                loaderDiv.appendChild(dot);
+            }
+            chatMessages.appendChild(loaderDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return loaderDiv;
+        }
+    </script>
+</body>
+</html>

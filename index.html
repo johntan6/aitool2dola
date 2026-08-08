@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fast Builder - Sở Hữu Công Cụ AI Mang Thương Hiệu Riêng Chỉ Với 2$</title>
+    <meta name="description"
+        content="Tạo công cụ AI tùy biến cho doanh nghiệp của bạn trong 5 phút. Giải pháp marketing đỉnh cao giúp thu hút khách hàng tiềm năng chỉ với 2 USD.">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">
+            <i data-lucide="zap" style="color: var(--accent-primary); fill: var(--accent-primary);"></i>
+            <span>AI Fast Builder</span>
+        </div>
+        <div class="nav-buttons">
+            <a href="#simulator" class="btn btn-secondary">
+                <i data-lucide="play-circle"></i> Chạy Thử
+            </a>
+            <a href="#pricing" class="btn btn-secondary">
+                <i data-lucide="dollar-sign"></i> Bảng Giá
+            </a>
+            <button id="admin-mode-toggle-btn" class="btn btn-admin-toggle" style="display: none;" onclick="toggleAdminMode()">
+                <i data-lucide="settings"></i> Bật Chế Độ Admin
+            </button>
+            <button id="admin-logout-btn" class="btn btn-secondary" style="display: none; border-color: rgba(239, 68, 68, 0.3); color: #f87171;" onclick="logoutAdmin()">
+                <i data-lucide="log-out"></i> Khóa Admin
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero container">
+            <div class="badge">Ưu đãi độc quyền · Tiết kiệm 99%</div>
+            <h1 style="margin-top: 1rem;">
+                <span class="hero-gradient-text">Tự Tạo Công Cụ AI Riêng</span><br>
+                Trong 5 Phút Chỉ Với <span style="color: var(--accent-secondary); text-shadow: var(--glow-cyan);">$2
+                    (50.000đ)</span>
+            </h1>
+            <p class="lead">
+                Không cần biết lập trình. Tạo ngay chatbot hỗ trợ bán hàng, trợ lý viết bài, kịch bản video mang tên
+                thương hiệu của bạn, thu hút khách hàng và chốt đơn tự động 24/7.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="#simulator" class="btn btn-primary btn-lg pulse-glow">
+                    <i data-lucide="sparkles"></i> Thử Tạo Ngay Bây Giờ
+                </a>
+                <a href="#pricing" class="btn btn-secondary btn-lg">
+                    <i data-lucide="help-circle"></i> Xem So Sánh Giá
+                </a>
+            </div>
+        </section>
+
+        <!-- Simulator Section -->
+        <section id="simulator" class="container">
+            <h2>Thiết Kế Trải Nghiệm AI Của Riêng Bạn</h2>
+
+            <div class="simulator-container">
+                <!-- Left Panel: Configurations -->
+                <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <h3
+                            style="font-size: 1.3rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i data-lucide="sliders" style="color: var(--accent-primary);"></i> Cấu Hình Công Cụ AI
+                        </h3>
+
+                        <div class="form-group">
+                            <label for="brand-name">Tên Thương Hiệu Hoặc Dự Án</label>
+                            <input type="text" id="brand-name" class="form-input"
+                                placeholder="Ví dụ: Shop Mẹ & Bé Vy Vy, Agency Bất Động Sản..." value="Mỹ Phẩm Xanh">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Chọn Loại Công Cụ AI Bạn Muốn Tạo</label>
+                            <div class="template-grid">
+                                <div class="template-card active" id="tpl-content" onclick="selectTemplate('content')">
+                                    <i data-lucide="file-text"></i>
+                                    <span>AI Content</span>
+                                </div>
+                                <div class="template-card" id="tpl-tiktok" onclick="selectTemplate('tiktok')">
+                                    <i data-lucide="video"></i>
+                                    <span>Kịch Bản Video</span>
+                                </div>
+                                <div class="template-card" id="tpl-chatbot" onclick="selectTemplate('chatbot')">
+                                    <i data-lucide="message-square"></i>
+                                    <span>Chatbot Bán Hàng</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="brand-desc">Mô tả Nghiệp Vụ / Sản Phẩm Kinh Doanh</label>
+                            <textarea id="brand-desc" class="form-input" style="height: 100px; resize: none;"
+                                placeholder="Sản phẩm/dịch vụ của bạn là gì? Đối tượng khách hàng là ai?"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="brand-color"
+                                style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Màu Sắc Giao Diện Thương Hiệu</span>
+                                <input type="color" id="brand-color" value="#8b5cf6"
+                                    style="border: none; background: none; width: 40px; height: 30px; cursor: pointer;">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
+                        <button id="btn-run-sim" class="btn btn-primary" onclick="runSimulator()">
+                            <i data-lucide="play"></i> Chạy Thử Giao Diện
+                        </button>
+                        <button id="btn-buy-now" class="btn btn-accent" onclick="openCheckoutModal()">
+                            <i data-lucide="shopping-cart"></i> Sở Hữu & Tải File HTML Chỉ 2$
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Interactive AI Chat Screen -->
+                <div class="glass-card chat-window">
+                    <div class="chat-header">
+                        <div class="chat-status"></div>
+                        <div id="chat-avatar-icon-wrapper"
+                            style="font-size: 1.2rem; color: var(--accent-primary); display: flex; align-items: center;">
+                            <i id="chat-avatar-icon" data-lucide="file-text"></i>
+                        </div>
+                        <div>
+                            <div class="chat-title" id="chat-title-text">AI Content Fanpage</div>
+                            <div class="chat-subtitle" id="chat-subtitle-text">Chạy thử công cụ của bạn</div>
+                        </div>
+                    </div>
+
+                    <!-- Messages Box -->
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Loaded dynamically from app.js -->
+                    </div>
+
+                    <!-- Chat Input Area -->
+                    <div class="chat-input-bar">
+                        <input type="text" id="chat-user-input" class="chat-input"
+                            placeholder="Hỏi thêm trợ lý AI của bạn...">
+                        <button id="chat-send-btn" class="chat-send-btn" onclick="sendUserMessage()">
+                            <i data-lucide="send"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Anchor Pricing Section -->
+        <section id="pricing" class="pricing">
+            <div class="container">
+                <h2>Lợi Thế Vượt Trội Về Chi Phí</h2>
+                <div class="pricing-table">
+                    <!-- Standard Agency Card -->
+                    <div class="glass-card price-card price-card-agency">
+                        <div class="price-card-title">Thuê Ngoài Thiết Kế AI</div>
+                        <div class="price-card-cost">5 - 20 Triệu <span
+                                style="font-size: 1rem; font-weight: normal; color: var(--text-muted);">/dự án</span>
+                        </div>
+                        <ul class="price-card-features">
+                            <li><i data-lucide="x-circle" class="cross"
+                                    style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;"></i>
+                                Thời gian phát triển từ 1 - 2 tuần</li>
+                            <li><i data-lucide="x-circle" class="cross"
+                                    style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;"></i>
+                                Phải đóng tiền duy trì hàng tháng</li>
+                            <li><i data-lucide="x-circle" class="cross"
+                                    style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;"></i>
+                                Bị ràng buộc nền tảng, không có mã nguồn gốc</li>
+                            <li><i data-lucide="x-circle" class="cross"
+                                    style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;"></i>
+                                Sửa giao diện hoặc prompt phải phụ thuộc kỹ thuật</li>
+                        </ul>
+                        <div class="btn btn-secondary" style="cursor: not-allowed; opacity: 0.6;">Tốn kém & Chậm trễ
+                        </div>
+                    </div>
+
+                    <!-- AI Fast Builder Card -->
+                    <div class="glass-card price-card price-card-premium">
+                        <div class="badge"
+                            style="position: absolute; top: 1.5rem; right: 1.5rem; background: var(--accent-orange); color: white; border: none;">
+                            Khuyên Dùng</div>
+                        <div class="price-card-title">Công Cụ AI Bàn Giao Tức Thì</div>
+                        <div class="price-card-cost">
+                            50.000đ <span class="price-card-cost-old">300.000đ</span>
+                        </div>
+                        <ul class="price-card-features">
+                            <li><i data-lucide="check-circle-2" class="check"
+                                    style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;"></i>
+                                Nhận ngay mã nguồn HTML độc lập trong 5 giây</li>
+                            <li><i data-lucide="check-circle-2" class="check"
+                                    style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;"></i>
+                                Không phí hàng tháng (Sử dụng API Gemini miễn phí)</li>
+                            <li><i data-lucide="check-circle-2" class="check"
+                                    style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;"></i>
+                                Toàn quyền sở hữu source code, dễ nhúng vào web</li>
+                            <li><i data-lucide="check-circle-2" class="check"
+                                    style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;"></i>
+                                Tự do thay đổi Prompt, giao diện cực dễ</li>
+                        </ul>
+                        <a href="#simulator" class="btn btn-primary pulse-glow">
+                            <i data-lucide="zap"></i> Sở Hữu Ngay Chỉ 50k
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof Section -->
+        <section class="container">
+            <h2>Phản Hồi Từ Khách Hàng Tiên Phong</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "Tôi bán đồ ăn vặt online, chỉ bỏ ra 50k mua mẫu AI Chatbot này rồi nhúng lên website bán hàng.
+                        Khách vào hỏi ship hay giá tiền đều được trả lời tự động siêu nhanh. Tiết kiệm khối thời gian
+                        trực chat!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">HV</div>
+                        <div class="testimonial-info">
+                            <h4>Hoàng Vy</h4>
+                            <p>Chủ shop Khô Gà Cay Vy Vy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "Bình thường thuê viết content fanpage mất vài triệu/tháng. Giờ tôi dùng AI Content tùy chỉnh
+                        mang đúng giọng văn thương hiệu của mình, mỗi ngày sinh 10 bài viết chỉ trong 2 phút. Quá rẻ quá
+                        đỉnh!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AT</div>
+                        <div class="testimonial-info">
+                            <h4>Anh Tuấn</h4>
+                            <p>Founder chuỗi thời trang nam AT-Store</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "Là một freelancer thiết kế web, tôi mua công cụ này để đóng gói thành quà tặng kèm cho khách
+                        hàng làm web. Khách hàng cực kỳ thích thú và sẵn sàng trả thêm 1 triệu tiền thiết lập. Tuyệt
+                        vời!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">QD</div>
+                        <div class="testimonial-info">
+                            <h4>Quốc Dũng</h4>
+                            <p>Freelancer Thiết Kế Website</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Guide Section (Secret Panel) -->
+        <section id="admin-guide-section" class="admin-section">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <div class="badge admin-header-badge">Cẩm Nang Dành Riêng Cho Bạn</div>
+                    <h2
+                        style="margin-top: 1rem; color: var(--accent-orange); background: none; -webkit-text-fill-color: initial;">
+                        Kế Hoạch & Kịch Bản Bán AI Tool 2$ Siêu Lợi Nhuận
+                    </h2>
+                    <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                        Trang hướng dẫn kinh doanh và quản lý thông tin thanh toán của riêng bạn. Hãy áp dụng các kịch
+                        bản dưới đây để thu hút khách hàng và tối đa hóa chuyển đổi.
+                    </p>
+                </div>
+
+                <div class="admin-grid">
+                    <!-- Admin Sidebar -->
+                    <div class="admin-sidebar">
+                        <button class="admin-nav-item active" onclick="switchAdminTab('strategy')">
+                            <i data-lucide="trending-up"></i> 1. Chiến Lược Kinh Doanh
+                        </button>
+                        <button class="admin-nav-item" onclick="switchAdminTab('marketing')">
+                            <i data-lucide="megaphone"></i> 2. Kịch Bản Marketing
+                        </button>
+                        <button class="admin-nav-item" onclick="switchAdminTab('delivery')">
+                            <i data-lucide="code"></i> 3. Hướng Dẫn Bàn Giao
+                        </button>
+                        <button class="admin-nav-item" onclick="switchAdminTab('config')">
+                            <i data-lucide="wallet"></i> 4. Thiết Lập QR Nhận Tiền
+                        </button>
+                    </div>
+
+                    <!-- Admin Content Display -->
+                    <div class="admin-content">
+                        <!-- Tab 1: Strategy -->
+                        <div class="admin-tab-pane active" id="admin-tab-strategy">
+                            <h3>Bán Hàng Dễ Dàng Với Chiến Lược Giá Siêu Rẻ (Low Ticket)</h3>
+                            <p style="margin-bottom: 1.5rem;">
+                                Tại sao lại bán với giá 2$? Đây là chiêu thức marketing phễu thông minh. 2$ (50k) là một
+                                số tiền quá nhỏ khiến khách hàng không cần suy nghĩ đắn đo, họ sẽ mua dựa trên cảm xúc
+                                tò mò và phấn khích ngay sau khi xem bản demo.
+                            </p>
+                            <div class="guide-step-card">
+                                <span class="step-num">1</span>
+                                <span class="step-title">Xây dựng tệp khách hàng tiềm năng lớn</span>
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">
+                                    Thay vì bán dịch vụ đắt tiền khó tìm khách, bán AI Tool 50k giúp bạn có được danh
+                                    sách hàng trăm khách hàng (họ tên, email, sđt) cực nhanh. Những người trả 50k là
+                                    những khách hàng đã có niềm tin và có tiền.
+                                </p>
+                            </div>
+                            <div class="guide-step-card">
+                                <span class="step-num">2</span>
+                                <span class="step-title">Chiến lược Upsell gia tăng lợi nhuận (X10 - X20 lần)</span>
+                                <ul class="marketing-list" style="margin-top: 0.75rem; font-size: 0.9rem;">
+                                    <li><strong>Upsell 1 (Dịch vụ thiết lập - 200.000đ):</strong> "Bạn không rành máy
+                                        tính? Chúng tôi sẽ lấy API Key, up lên Netlify và bàn giao link chạy được luôn
+                                        cho bạn."</li>
+                                    <li><strong>Upsell 2 (Dữ liệu nội bộ riêng - 1.500.000đ):</strong> Huấn luyện AI
+                                        theo catalog sản phẩm, tài liệu nội bộ để chatbot bán hàng tư vấn chính xác
+                                        thông tin sản phẩm của shop.</li>
+                                    <li><strong>Upsell 3 (Nhúng Website trọn gói - 2.500.000đ):</strong> Thiết kế nút
+                                        chat nổi, nhúng chatbot AI trực tiếp vào landing page/website WordPress của
+                                        khách.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Marketing -->
+                        <div class="admin-tab-pane" id="admin-tab-marketing">
+                            <h3>Kịch Bản Marketing Tiếp Cận Khách Hàng Nhanh Nhất</h3>
+
+                            <div class="guide-step-card">
+                                <h4
+                                    style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; color: var(--accent-orange);">
+                                    <i data-lucide="video"></i> Kịch bản làm Video TikTok/Reels thu hút
+                                </h4>
+                                <p
+                                    style="font-size: 0.9rem; font-style: italic; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; color: var(--text-secondary);">
+                                    "Đừng chi tiền triệu thuê người làm chatbot AI nữa! Đây là cách mình tạo ra một
+                                    chatbot AI tư vấn bán hàng chuyên nghiệp, mang đúng tên shop của bạn, tự động trả
+                                    lời khách chỉ trong 5 phút mà chi phí chỉ bằng một ly trà sữa 50k. Mình điền tên
+                                    thương hiệu ở đây, chọn nghiệp vụ tư vấn, rồi test thử trực tiếp. Kết quả trả lời
+                                    siêu mượt! Bạn được tải thẳng file code HTML về dùng luôn. Ai muốn lấy công cụ này
+                                    comment EMAIL bên dưới mình gửi link nhé!"
+                                </p>
+                                <p style="font-size: 0.85rem; margin-top: 0.5rem; color: var(--text-muted);">
+                                    💡 <strong>Mẹo:</strong> Kêu gọi comment email giúp tăng tương tác video cực khủng,
+                                    sau đó bạn gửi link trang landing page này cho họ.
+                                </p>
+                            </div>
+
+                            <div class="guide-step-card">
+                                <h4
+                                    style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; color: var(--accent-orange);">
+                                    <i data-lucide="mail"></i> Kịch bản nhắn tin trực tiếp (Cold Outreach) cho các chủ
+                                    shop
+                                </h4>
+                                <p
+                                    style="font-size: 0.9rem; font-style: italic; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; color: var(--text-secondary);">
+                                    "Chào anh/chị, em thấy shop mình đang có lượng tương tác rất tốt. Em có thiết kế
+                                    riêng một Trợ lý AI mang thương hiệu [Tên Shop] giúp viết bài quảng cáo và trả lời
+                                    tin nhắn tự động theo đúng thông tin sản phẩm của anh/chị. Anh/chị có thể chạy thử
+                                    trực tiếp trợ lý của mình tại [Link_landing_page]. Đặc biệt em đang ưu đãi bàn giao
+                                    trọn gói mã nguồn công cụ này chỉ 50.000đ (chỉ bằng ly cafe). Không biết shop mình
+                                    có muốn tối ưu thời gian trực chat không ạ?"
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: Delivery -->
+                        <div class="admin-tab-pane" id="admin-tab-delivery">
+                            <h3>Hướng Dẫn Đóng Gói & Bàn Giao Trong 3 Phút</h3>
+                            <p style="margin-bottom: 1rem;">
+                                Khi khách hàng mua thành công, họ sẽ tải xuống file HTML tùy chỉnh. Dưới đây là hướng
+                                dẫn nếu bạn muốn hỗ trợ cài đặt cho khách hàng (để lấy phí upsell 200k):
+                            </p>
+
+                            <div class="guide-step-card">
+                                <span class="step-num">1</span>
+                                <span class="step-title">Lấy API Key Gemini Miễn Phí</span>
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">
+                                    Hướng dẫn khách truy cập vào <a href="https://aistudio.google.com/"
+                                        target="_blank">Google AI Studio</a>, đăng nhập bằng tài khoản Google bất kỳ và
+                                    ấn nút <strong>"Create API Key"</strong> để lấy mã khóa. API này được miễn phí giới
+                                    hạn lượt dùng rất rộng rãi, hoàn toàn đủ cho nhu cầu của shop nhỏ.
+                                </p>
+                            </div>
+
+                            <div class="guide-step-card">
+                                <span class="step-num">2</span>
+                                <span class="step-title">Xuất Bản Lên Mạng (Hosting miễn phí)</span>
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">
+                                    Bạn có thể giúp khách đưa file này lên mạng hoàn toàn miễn phí bằng cách kéo thả
+                                    file HTML vào trang <a href="https://www.netlify.com/" target="_blank">Netlify
+                                        Drop</a> hoặc <a href="https://vercel.com/" target="_blank">Vercel</a>. Chỉ mất
+                                    10 giây là bạn đã tạo cho khách một đường link chat trực tuyến dạng
+                                    <code>https://ten-shop-ai.netlify.app</code> để chia sẻ hoặc nhúng vào web!
+                                </p>
+                            </div>
+
+                            <div class="guide-step-card">
+                                <span class="step-num">3</span>
+                                <span class="step-title">Xem File Code Gốc Bàn Giao</span>
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">
+                                    Đây là cấu trúc code lõi cực kỳ tinh gọn. Bạn có thể tự chỉnh sửa hoặc thêm CSS/JS
+                                    nếu muốn nâng cấp:
+                                </p>
+                                <div class="code-container">
+                                    <button class="code-copy-btn" onclick="copyToClipboard('ref-code')">Sao
+                                        Chép</button>
+                                    <pre class="code-pre" id="ref-code">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;AI Assistant Custom&lt;/title&gt;
+  &lt;style&gt;
+    /* CSS đơn giản phục vụ chatbot */
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Giao diện và API Javascript kết nối Gemini --&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                                    </pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 4: QR Configurations -->
+                        <div class="admin-tab-pane" id="admin-tab-config">
+                            <h3>Thiết Lập Thông Tin Tài Khoản Nhận Tiền Của Bạn</h3>
+                            <p style="margin-bottom: 1rem;">
+                                Nhập tài khoản ngân hàng của bạn bên dưới. Hệ thống sẽ **tự động cập nhật mã VietQR** ở
+                                cửa sổ thanh toán để khách hàng chuyển khoản trực tiếp vào tài khoản này.
+                            </p>
+                            <div class="badge" style="background: rgba(249, 115, 22, 0.1); color: var(--accent-orange); border-color: rgba(249, 115, 22, 0.2); margin-bottom: 1.5rem; display: block; text-transform: none; line-height: 1.4; padding: 0.75rem 1rem; border-radius: 8px; font-weight: normal; font-size: 0.85rem; width: 100%;">
+                                💡 <strong>Mẹo cho chủ Web:</strong> Cấu hình ở đây chỉ lưu tạm thời trên trình duyệt của bạn (LocalStorage). Để thay đổi tài khoản nhận tiền mặc định vĩnh viễn cho tất cả khách hàng truy cập website, bạn vui lòng chỉnh sửa các giá trị mặc định ở hàm <code>loadAdminSettings()</code> trong file <code>app.js</code> nhé!
+                            </div>
+
+                            <div class="form-group">
+                                <label for="admin-bank-select">Chọn Ngân Hàng Nhận Tiền</label>
+                                <select id="admin-bank-select" class="form-select">
+                                    <option value="mbbank">MBBank (Ngân Hàng Quân Đội)</option>
+                                    <option value="vietcombank">Vietcombank</option>
+                                    <option value="techcombank">Techcombank</option>
+                                    <option value="acb">ACB</option>
+                                    <option value="bidv">BIDV</option>
+                                    <option value="vietinbank">Vietinbank</option>
+                                    <option value="agribank">Agribank</option>
+                                    <option value="tpbank">TPBank</option>
+                                    <option value="sacombank">Sacombank</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="admin-account-number">Số Tài Khoản Ngân Hàng</label>
+                                <input type="text" id="admin-account-number" class="form-input"
+                                    placeholder="Nhập số tài khoản nhận tiền..." value="0987654321">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="admin-account-name">Tên Chủ Tài Khoản (Không dấu, viết HOA)</label>
+                                <input type="text" id="admin-account-name" class="form-input"
+                                    placeholder="Ví dụ: NGUYEN VAN A" value="NGUYEN VAN A">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="admin-pin">Mã PIN Đăng Nhập Admin (Bảo mật)</label>
+                                <input type="password" id="admin-pin" class="form-input"
+                                    placeholder="Nhập mã PIN mới (mặc định: 9999)..." value="9999">
+                            </div>
+
+                            <button class="btn btn-primary" onclick="updateAdminSettings()"
+                                style="background: linear-gradient(135deg, var(--accent-orange) 0%, #c2410c 100%); box-shadow: 0 0 15px rgba(249, 115, 22, 0.3);">
+                                <i data-lucide="save"></i> Lưu Cấu Hình & Mã PIN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Checkout Modal Backdrop -->
+    <div id="checkout-modal" class="modal-overlay">
+        <!-- Close overlay trigger -->
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCheckoutModal()">
+                <i data-lucide="x"></i>
+            </button>
+
+            <!-- Step 1: Input email and scan QR -->
+            <div id="payment-form-step" class="checkout-steps">
+                <div style="text-align: center;">
+                    <h3
+                        style="font-size: 1.4rem; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                        <i data-lucide="shield-check" style="color: var(--accent-success);"></i> Thanh Toán & Nhận File
+                    </h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                        Mã nguồn sẽ tự động tải xuống sau khi thanh toán thành công.
+                    </p>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="cust-email">Địa Chỉ Email Của Bạn (Để gửi mã kích hoạt)</label>
+                    <input type="email" id="cust-email" class="form-input" placeholder="name@example.com" required
+                        onchange="generateVietQR()">
+                </div>
+
+                <div class="qr-section">
+                    <div class="qr-code-img">
+                        <!-- Loaded dynamically via VietQR API -->
+                        <img id="vietqr-image" src="" alt="Mã VietQR Chuyển Khoản">
+                    </div>
+                    <div class="payment-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Số tiền cần thanh toán:</span>
+                            <span class="detail-value" style="color: var(--accent-secondary);">50.000đ (~2$)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Nội dung chuyển khoản:</span>
+                            <span class="detail-value">
+                                <span id="payment-desc-text"
+                                    style="background: rgba(255,255,255,0.05); padding: 0.2rem 0.5rem; border-radius: 4px; font-family: monospace;">AITOOL</span>
+                                <button class="copy-btn" onclick="copyToClipboard('payment-desc-text')">Sao
+                                    Chép</button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-secondary" onclick="closeCheckoutModal()" style="flex: 1;">Hủy</button>
+                    <button class="btn btn-primary" onclick="confirmPayment()" style="flex: 1;">
+                        <i data-lucide="check"></i> Đã Thanh Toán Thành Công
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Payment Success Screen -->
+            <div id="success-step" class="success-state">
+                <div class="success-icon">
+                    <i data-lucide="check"></i>
+                </div>
+                <h3>Giao Dịch Thành Công!</h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    Mã nguồn công cụ trợ lý AI được cấu hình riêng cho thương hiệu <strong id="ready-brand-name"
+                        style="color: var(--text-primary);">[Tên thương hiệu]</strong> của bạn đã sẵn sàng.
+                </p>
+                <div
+                    style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.1); border-radius: 12px; padding: 1rem; width: 100%; text-align: left; font-size: 0.85rem;">
+                    <p style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.25rem;">🎁 Tặng kèm miễn
+                        phí:</p>
+                    <p style="color: var(--text-secondary);">1. Video hướng dẫn cài đặt API Key trong 1 phút.</p>
+                    <p style="color: var(--text-secondary);">2. Tài liệu cách nhúng vào Website hoặc kéo thả lên host
+                        free.</p>
+                </div>
+                <button class="btn btn-primary pulse-glow" onclick="generateCustomHTML(); closeCheckoutModal();"
+                    style="width: 100%; background: linear-gradient(135deg, var(--accent-success) 0%, #047857 100%); box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);">
+                    <i data-lucide="download"></i> Tải Xuống File HTML Ngay (.html)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="logo footer-logo">
+                <i data-lucide="zap" style="color: var(--accent-primary); fill: var(--accent-primary);"></i>
+                <span>AI Fast Builder</span>
+            </div>
+            <div class="footer-links">
+                <a href="#simulator">Trình Tạo AI</a>
+                <a href="#pricing">Bảng Giá</a>
+                <a href="https://aistudio.google.com/" target="_blank">Lấy Gemini API Key</a>
+            </div>
+            <p class="footer-copyright">&copy; 2026 AI Fast Builder. Phát triển bởi AntiGravity Team. Bảo lưu mọi quyền.
+            </p>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+    <script>
+        // Initialize lucide icons on load
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+
+</html>
