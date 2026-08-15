@@ -24,13 +24,13 @@ const templates = {
         icon: 'lucide-file-text',
         name: 'AI Content Fanpage',
         placeholder: 'Sản phẩm/dịch vụ của bạn là gì? Đối tượng khách hàng là ai?',
-        generatePrompt: (brand, desc) => `Bạn là một chuyên gia Copywriting hàng đầu thế giới. Hãy viết một bài viết quảng cáo siêu chuyển đổi cho thương hiệu "${brand}" chuyên kinh doanh về: "${desc}". Bài viết phải có tiêu đề giật tít, nêu bật nỗi đau khách hàng, giải pháp, ưu đãi và lời kêu gọi hành động (CTA) khẩn cấp kèm icon sinh động.`
+        generatePrompt: (brand, desc) => `Bạn là một chuyên gia Copywriting truyền cảm hứng xuất sắc. Hãy viết một bài viết quảng cáo tự nhiên, chân thật và giàu cảm xúc cho thương hiệu "${brand}" chuyên kinh doanh về: "${desc}". Tránh giọng điệu bán hàng chèo kéo quá đà. Hãy mở đầu bằng một câu hỏi hoặc câu chuyện ngắn chạm trúng tâm lý, chia sẻ chân thành về nỗi đau/nhu cầu của khách hàng, sau đó khéo léo giới thiệu giải pháp độc đáo của ${brand}. Kết bài bằng lời kêu gọi hành động (CTA) nhẹ nhàng, tinh tế kèm các ưu đãi đặc quyền (giảm giá, quà tặng, freeship) và các icon sinh động.`
     },
     tiktok: {
         icon: 'lucide-video',
         name: 'AI Kịch Bản TikTok',
         placeholder: 'Chủ đề video hoặc sản phẩm bạn muốn làm video review/chia sẻ?',
-        generatePrompt: (brand, desc) => `Bạn là đạo diễn sáng tạo nội dung TikTok triệu view. Hãy lập một kịch bản chi tiết cho thương hiệu "${brand}" về chủ đề/sản phẩm: "${desc}". Kịch bản gồm 3 phần rõ rệt: 1. Hook (3 giây đầu), 2. Thân bài (Visual gợi ý + Lời thoại), 3. Kêu gọi hành động (CTA). Chia rõ bảng thời gian.`
+        generatePrompt: (brand, desc) => `Bạn là nhà sáng tạo nội dung TikTok triệu view với phong cách kể chuyện (storytelling) chân thực và lôi cuốn. Hãy lập một kịch bản chi tiết cho thương hiệu "${brand}" về sản phẩm/chủ đề: "${desc}". Kịch bản phải tự nhiên, giàu cảm xúc, chạm đến trái tim người xem, gồm 3 phần: 1. Hook giữ chân trong 3 giây đầu (tự nhiên, gây tò mò, đánh trúng tâm lý, tuyệt đối không dùng từ sáo rỗng), 2. Thân bài (phối hợp ý tưởng hình ảnh quay trực quan chân thật và lời thoại chia sẻ chân thành từ trải nghiệm thực tế), 3. Kêu gọi hành động (CTA tinh tế, thuyết phục người xem trải nghiệm). Hãy chia rõ bảng thời gian cụ thể từng giây.`
     },
     chatbot: {
         icon: 'lucide-message-square',
@@ -40,57 +40,110 @@ const templates = {
     }
 };
 
+// Helper to clean user instruction for output text
+function cleanDescriptionText(desc) {
+    return desc
+        .replace(/cho tôi (1 )?(bài viết|kịch bản) về\s?/i, '')
+        .replace(/cho tôi kịch bản về\s?/i, '')
+        .replace(/cho tôi kịch bản sản phẩm\s?/i, '')
+        .replace(/viết cho tôi bài viết về\s?/i, '')
+        .trim();
+}
+
 // Simulated AI Responses generator based on inputs
 function getSimulatedResponse(template, brand, desc, userMessage) {
     brand = brand || 'Thương hiệu của bạn';
     desc = desc || 'sản phẩm chất lượng cao';
+    const cleanDesc = cleanDescriptionText(desc);
 
     if (template === 'content') {
-        return `🌟 **[BÀI VIẾT BÁN HÀNG SIÊU CHUYỂN ĐỔI CHO ${brand.toUpperCase()}]** 🌟
+        return `✍️ **[BÀI VIẾT BÁN HÀNG TỰ NHIÊN - THƯƠNG HIỆU: ${brand.toUpperCase()}]**
 
-👉 Bạn đang gặp phải tình trạng khó khăn khi tìm kiếm giải pháp cho sản phẩm kinh doanh của mình? Bạn cảm thấy tốn quá nhiều chi phí quảng cáo nhưng không ra đơn?
+✨ **Có phải bạn đang tìm kiếm một giải pháp thực sự tốt cho bản thân?**
 
-Đừng lo lắng! **${brand}** mang đến giải pháp đột phá giúp giải quyết triệt để vấn đề của bạn:
-✨ *Giải pháp*: ${desc}
+Giữa cuộc sống hối hả với hàng ngàn lựa chọn, thật khó để tìm được một sản phẩm vừa an toàn, chất lượng lại mang lại hiệu quả rõ rệt. Chúng tôi hiểu rằng, làn da hay sức khỏe của bạn xứng đáng nhận được sự chăm sóc chân thành và tận tụy nhất. ❤️
 
-🔥 **ƯU ĐÃI ĐẶC BIỆT CHỈ CÓ HÔM NAY:**
-🎁 Giảm giá ngay 30% cho 50 khách hàng đầu tiên đăng ký.
-🎁 Bảo hành 1 đổi 1 trong vòng 30 ngày.
-🎁 Miễn phí vận chuyển toàn quốc.
+🌟 **${brand} ra đời để đồng hành cùng bạn trên hành trình đó!**
+Với mong muốn mang lại sự tự tin và vẻ đẹp tự nhiên nhất, chúng tôi tự hào giới thiệu dòng sản phẩm chuyên về: **${cleanDesc}**.
 
-👇 **HÀNH ĐỘNG NGAY:**
-Để lại comment hoặc Inbox ngay cho **${brand}** để nhận tư vấn miễn phí và giữ voucher ưu đãi!`;
+🌿 **Điều gì tạo nên sự khác biệt của ${brand}?**
+- **100% Chân thật & Tự nhiên:** Tinh chế từ các thành phần an toàn nhất, lành tính tuyệt đối cho người sử dụng.
+- **Hiệu quả thấy rõ:** Cảm nhận sự cải thiện rõ rệt và tích cực sau một thời gian ngắn trải nghiệm.
+- **Tâm huyết trong từng chi tiết:** Mỗi sản phẩm trao tay bạn đều là kết tinh của sự chăm chút và nghiên cứu kỹ lưỡng.
+
+🔥 **QUÀ TẶNG YÊU THƯƠNG DÀNH CHO BẠN HÔM NAY:**
+🎁 Ưu đãi giảm ngay **30%** khi đặt mua trực tiếp qua bài viết này.
+🎁 Tặng kèm cẩm nang hướng dẫn sử dụng và chăm sóc tại nhà.
+🎁 Miễn phí vận chuyển toàn quốc để niềm vui trọn vẹn nhất.
+
+👇 *Đừng ngần ngại yêu chiều bản thân nhiều hơn!* Nhắn tin ngay cho **${brand}** hoặc để lại bình luận bên dưới, trợ lý của chúng mình sẽ hỗ trợ bạn ngay lập tức nhé! 🥰`;
     }
 
     if (template === 'tiktok') {
-        return `🎬 **[KỊCH BẢN TIKTOK TRIỆU VIEW - THƯƠNG HIỆU: ${brand}]** 🎬
-
-⏱️ **Thời lượng:** 35 - 45 giây | **Chủ đề:** ${desc}
+        return `🎬 **[KỊCH BẢN TIKTOK STORYTELLING - THƯƠNG HIỆU: ${brand}]**
+⏱️ **Thời lượng:** 40 - 50 giây | **Phong cách:** Chân thực, gần gũi, chạm cảm xúc
 
 ---
 
-🔴 **PHẦN 1: HOOK GIỮ CHÂN KHÁCH HÀNG (0 - 3s)**
-* **Hình ảnh**: Cận cảnh biểu cảm bất ngờ của nhân vật hoặc tình huống gây tò mò liên quan đến sản phẩm.
-* **Lời thoại**: "Dừng lại 3 giây! Nếu bạn vẫn đang làm cách này thì bạn đang tự ném tiền qua cửa sổ rồi! Đây là bí mật mà các shop ${brand} không muốn bạn biết..."
+🔴 **PHẦN 1: HOOK GIỮ CHÂN (0 - 3s)**
+* **Hình ảnh**: Cận cảnh gương mặt mệt mỏi/lo lắng, sau đó chuyển sang nụ cười rạng rỡ đầy tự tin trước gương. Hiển thị text: *"Bí quyết tự tin không cần che giấu!"*
+* **Lời thoại**: "Đừng lướt qua nếu bạn vẫn đang đau đầu tìm giải pháp cho làn da hay sức khỏe của mình nhé! Chỉ mất đúng 30 giây để biết bí quyết này thôi..."
 
-🔵 **PHẦN 2: NỘI DUNG CHÍNH (4 - 30s)**
-* **Hình ảnh**: Show nhanh giải pháp, trải nghiệm thực tế sản phẩm. Hiệu ứng chữ nổi bật trên màn hình.
-* **Lời thoại**: "Nhiều người cứ nghĩ khó, nhưng với giải pháp này: ${desc}, mọi thứ chỉ mất đúng 1 phút. Hãy xem kết quả thực tế đây này..."
+🔵 **PHẦN 2: CHIA SẺ CHÂN THÀNH (4 - 30s)**
+* **Hình ảnh (04s-15s)**: Người mẫu cầm sản phẩm của ${brand} trên tay, quay cận cảnh kết cấu mịn màng của sản phẩm và thoa thử lên da mặt/cơ thể rất thư giãn.
+* **Lời thoại**: "Mình đã từng thử qua rất nhiều loại, tốn kém không ít tiền bạc mà kết quả vẫn không đi đến đâu. Cho đến khi mình quyết định trải nghiệm giải pháp chuyên biệt này của ${brand}: **${cleanDesc}**. Mọi thứ thay đổi hoàn toàn..."
 
-🟢 **PHẦN 3: KÊU GỌI HÀNH ĐỘNG - CTA (31 - 40s)**
-* **Hình ảnh**: Chỉ tay vào link tiểu sử (Bio), hoặc hiển thị nút mua hàng góc trái.
-* **Lời thoại**: "Ưu đãi giảm 30% chỉ áp dụng duy nhất trong video này. Nhấp vào giỏ hàng bên dưới để sở hữu ngay nhé!"`;
+* **Hình ảnh (16s-30s)**: Lồng ghép cảnh sử dụng sản phẩm hàng ngày rất đơn giản và tự nhiên, lồng nhạc nhẹ nhàng, ấm áp.
+* **Lời thoại**: "Cảm giác mướt mịn tự nhiên, sáng khỏe khỏe mạnh từ sâu bên trong chứ không hề ảo hay bết rít chút nào. Nhìn gương mỗi ngày thấy tự tin hẳn luôn ấy!"
+
+🟢 **PHẦN 3: LỜI KÊU GỌI CTA TINH TẾ (31 - 45s)**
+* **Hình ảnh**: Cận cảnh sản phẩm và ngón tay chỉ vào giỏ hàng màu vàng ở góc trái.
+* **Lời thoại**: "Hôm nay ${brand} đang có chương trình tri ân ưu đãi cực lớn cho các bạn xem video này. Đừng chần chừ nữa, click ngay vào giỏ hàng góc trái để tự mình trải nghiệm nhé!"`;
     }
 
     if (template === 'chatbot') {
-        const lowerMsg = userMessage.toLowerCase();
-        if (lowerMsg.includes('giá') || lowerMsg.includes('bao nhiêu') || lowerMsg.includes('nhiêu')) {
-            return `Dạ chào bạn ạ! Sản phẩm của bên em (${brand}) hiện đang áp dụng chương trình khuyến mãi vô cùng lớn dựa trên thông tin: ${desc}. Bạn cho em xin số điện thoại để nhân viên trực tiếp gọi điện tư vấn mức giá ưu đãi nhất kèm quà tặng riêng cho bạn nhé! ❤️`;
+        const lowerMsg = userMessage.toLowerCase().trim();
+        
+        // Clean description for better natural language flow
+        let cleanDesc = desc;
+        if (desc === 'Sản phẩm chất lượng cao' || desc === 'sản phẩm chất lượng cao') {
+            cleanDesc = 'các dòng sản phẩm chất lượng cao và uy tín';
         }
-        if (lowerMsg.includes('ship') || lowerMsg.includes('giao hàng') || lowerMsg.includes('vận chuyển')) {
-            return `Dạ bên em (${brand}) nhận ship COD toàn quốc nha chị yêu ơi! Khách hàng được kiểm tra hàng thoải mái trước khi thanh toán nên mình hoàn toàn yên tâm ạ. Chị muốn ship về khu vực nào để em check thời gian giao nhận cụ thể ạ?`;
+
+        // 1. Phone number detection (matches common Vietnamese phone formats or any 9-11 digit strings)
+        const phoneRegex = /(0[3|5|7|8|9]+([0-9]{8})\b)|(\+84[3|5|7|8|9]+([0-9]{8})\b)|\b\d{9,11}\b/;
+        if (phoneRegex.test(lowerMsg)) {
+            const matchedPhone = userMessage.match(phoneRegex)[0];
+            return `Dạ shop **${brand}** đã nhận được số điện thoại **${matchedPhone}** của anh/chị rồi ạ! 🥰 Nhân viên tư vấn bên em sẽ liên hệ trực tiếp cho mình qua cuộc gọi/Zalo ngay trong ít phút nữa để gửi hình ảnh, thông tin sản phẩm và tư vấn chốt đơn nhanh nhất nha. Cảm ơn anh/chị rất nhiều ạ! Chúc anh/chị một ngày vui vẻ! ❤️`;
         }
-        return `Dạ em chào anh/chị ạ! Cảm ơn anh/chị đã quan tâm đến **${brand}** chuyên cung cấp giải pháp: ${desc}. Em có thể giúp gì cho mình hôm nay ạ? Anh/chị có thể để lại SĐT để em tư vấn nhanh nhất nha!`;
+
+        // 2. Initial simulation trigger
+        if (userMessage === 'Tạo công cụ' || lowerMsg === 'bắt đầu' || lowerMsg === 'start') {
+            return `Dạ shop **${brand}** xin chào anh/chị ạ! Cảm ơn anh/chị đã quan tâm đến bên em chuyên cung cấp: **${cleanDesc}**.\n\nEm có thể giúp gì cho mình hôm nay ạ? Anh/chị cần tư vấn thông tin sản phẩm hay đang có chương trình khuyến mãi nào cần săn ạ? 🥰`;
+        }
+
+        // 3. Price inquiry
+        if (lowerMsg.includes('giá') || lowerMsg.includes('bao nhiêu') || lowerMsg.includes('nhiêu') || lowerMsg.includes('tiền') || lowerMsg.includes('chi phí') || lowerMsg.includes('cost')) {
+            return `Dạ bên em (${brand}) đang áp dụng chương trình khuyến mãi vô cùng hấp dẫn cho sản phẩm/dịch vụ này ạ! 😍\n\nTùy theo nhu cầu và mô tả của mình về: *${cleanDesc}*, bên em sẽ tư vấn gói tối ưu nhất kèm voucher giảm giá 30% độc quyền chỉ áp dụng hôm nay. Anh/chị cho em xin số điện thoại để nhân viên gửi bảng báo giá chi tiết và áp dụng ưu đãi ngay cho mình nhé!`;
+        }
+
+        // 4. Shipping and delivery inquiry
+        if (lowerMsg.includes('ship') || lowerMsg.includes('giao hàng') || lowerMsg.includes('vận chuyển') || lowerMsg.includes('cod') || lowerMsg.includes('nhận hàng')) {
+            return `Dạ bên em (${brand}) nhận ship COD nhanh toàn quốc nha anh/chị yêu ơi! Mình được kiểm tra hàng thoải mái trước khi thanh toán nên mình hoàn toàn yên tâm ạ. Đặc biệt nếu anh/chị chốt đơn hôm nay sẽ được **miễn phí vận chuyển** hoàn toàn. Không biết mình muốn ship về tỉnh/thành nào để em check thời gian giao nhận cụ thể ạ?`;
+        }
+
+        // 5. Product inquiry / Consulting request
+        if (lowerMsg.includes('tư vấn') || lowerMsg.includes('sản phẩm') || lowerMsg.includes('dịch vụ') || lowerMsg.includes('có những gì') || lowerMsg.includes('là gì') || lowerMsg.includes('giới thiệu') || lowerMsg.includes('thông tin') || lowerMsg.includes('tìm hiểu') || lowerMsg.includes('chi tiết')) {
+            return `Dạ chào anh/chị ạ! Cửa hàng **${brand}** chuyên cung cấp giải pháp/sản phẩm về: **${cleanDesc}**.\n\nSản phẩm bên em cam kết chất lượng chuẩn đầu ra, nguồn gốc rõ ràng và cực kỳ an toàn, hiệu quả khi sử dụng. Anh/chị đang muốn tư vấn cụ thể cho tình trạng/nhu cầu nào hay cần giải đáp thắc mắc gì ạ? Anh/chị cứ chia sẻ hoặc để lại số điện thoại để em hỗ trợ tư vấn nhanh nhất nhé! 🥰`;
+        }
+
+        // 6. Greeting
+        if (lowerMsg.includes('chào') || lowerMsg.includes('hi') || lowerMsg.includes('hello') || lowerMsg === 'alo' || lowerMsg === 'ê') {
+            return `Dạ em chào anh/chị ạ! Chào mừng anh/chị ghé thăm **${brand}** - Chuyên cung cấp: *${cleanDesc}*. Em có thể giúp gì cho mình hôm nay ạ? Anh/chị muốn tìm hiểu về sản phẩm hay đang có chương trình khuyến mãi nào cần săn ạ? 🥰`;
+        }
+
+        // 7. General/Other questions (Highly context-aware fallback)
+        return `Dạ, về câu hỏi của anh/chị, shop **${brand}** xin chia sẻ thêm thông tin: sản phẩm bên em chuyên về **${cleanDesc}**, cam kết chất lượng tốt nhất và đem lại sự hài lòng tối đa cho khách hàng.\n\nAnh/chị có thể để lại số điện thoại hoặc chia sẻ rõ hơn nhu cầu của mình để em giải đáp chi tiết và nhanh nhất cho mình nha! 🥰`;
     }
 }
 
@@ -177,6 +230,9 @@ function runSimulator() {
         return;
     }
 
+    // Check trial limit before letting them run simulator
+    if (!checkTrialLimit()) return;
+
     state.brandName = brandNameInput;
     state.brandDesc = brandDescInput || 'Sản phẩm chất lượng cao';
 
@@ -190,6 +246,7 @@ function runSimulator() {
         hideTypingIndicator();
         const responseText = getSimulatedResponse(state.activeTemplate, state.brandName, state.brandDesc, 'Tạo công cụ');
         appendMessage('ai', responseText);
+        incrementTrialCount(); // Increment limit after successful simulated generation
     }, 1500);
 }
 
@@ -198,6 +255,15 @@ function sendUserMessage() {
     const chatInput = document.getElementById('chat-user-input');
     const userText = chatInput.value.trim();
     if (!userText) return;
+
+    // Check trial limit before letting them send messages
+    if (!checkTrialLimit()) return;
+
+    // Dynamically update the state with the current input values from the left panel
+    const brandNameInput = document.getElementById('brand-name').value.trim();
+    const brandDescInput = document.getElementById('brand-desc').value.trim();
+    state.brandName = brandNameInput || 'Thương hiệu của bạn';
+    state.brandDesc = brandDescInput || 'Sản phẩm chất lượng cao';
 
     appendMessage('user', userText);
     chatInput.value = '';
@@ -208,7 +274,47 @@ function sendUserMessage() {
         hideTypingIndicator();
         const responseText = getSimulatedResponse(state.activeTemplate, state.brandName, state.brandDesc, userText);
         appendMessage('ai', responseText);
+        incrementTrialCount(); // Increment limit after chat reply generation
     }, 1200);
+}
+
+// Trial limit helper functions
+function checkTrialLimit() {
+    if (state.activeTemplate !== 'content' && state.activeTemplate !== 'tiktok') {
+        return true; // No trial limits on chatbot simulation itself
+    }
+    const maxTrials = 3;
+    const currentTrials = parseInt(localStorage.getItem('aitool_trial_count') || '0', 10);
+    if (currentTrials >= maxTrials) {
+        showTrialLimitAlert();
+        return false;
+    }
+    return true;
+}
+
+function incrementTrialCount() {
+    if (state.activeTemplate !== 'content' && state.activeTemplate !== 'tiktok') {
+        return;
+    }
+    let currentTrials = parseInt(localStorage.getItem('aitool_trial_count') || '0', 10);
+    currentTrials++;
+    localStorage.setItem('aitool_trial_count', currentTrials);
+}
+
+function showTrialLimitAlert() {
+    document.getElementById('trial-limit-modal').classList.add('active');
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+}
+
+function closeTrialLimitModal() {
+    document.getElementById('trial-limit-modal').classList.remove('active');
+}
+
+function upgradeToPremium() {
+    closeTrialLimitModal();
+    openCheckoutModal();
 }
 
 // Update payment QR based on dynamic inputs

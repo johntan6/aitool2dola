@@ -572,6 +572,35 @@
         </div>
     </div>
 
+    <!-- Trial Limit Modal -->
+    <div id="trial-limit-modal" class="modal-overlay">
+        <div class="modal-content" style="text-align: center; border-color: var(--accent-primary); box-shadow: var(--glow-violet);">
+            <button class="modal-close" onclick="closeTrialLimitModal()">
+                <i data-lucide="x"></i>
+            </button>
+            <div style="margin-bottom: 1.5rem; color: var(--accent-primary); display: inline-flex; justify-content: center; align-items: center; width: 60px; height: 60px; border-radius: 50%; background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); font-size: 2.2rem;">
+                <i data-lucide="sparkles" style="fill: var(--accent-primary);"></i>
+            </div>
+            <h3 style="font-size: 1.4rem; margin-bottom: 0.75rem; background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Bạn đã hết lượt dùng thử miễn phí</h3>
+            <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
+                Hy vọng bạn hài lòng với chất lượng bài viết quảng cáo và kịch bản video mà Trợ lý AI tạo ra! 😍 Để tiếp tục tạo không giới hạn và tải trọn gói mã nguồn HTML chuyên nghiệp (được cấu hình riêng cho thương hiệu của bạn, sử dụng trọn đời không phí duy trì), hãy sở hữu ngay hôm nay.
+            </p>
+            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; text-align: left; font-size: 0.85rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; color: var(--accent-success);">
+                    <i data-lucide="check-circle" style="width: 16px; height: 16px; color: var(--accent-success);"></i>
+                    <strong style="color: var(--text-primary);">Sở hữu trọn đời mã nguồn chỉ với 50.000đ (2$)</strong>
+                </div>
+                <p style="color: var(--text-secondary); margin-left: 1.5rem;">Cấu hình AI riêng biệt, tự do thay đổi giao diện và kịch bản, chốt đơn tự động 24/7.</p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-secondary" onclick="closeTrialLimitModal()" style="flex: 1;">Để sau</button>
+                <button class="btn btn-primary pulse-glow" onclick="upgradeToPremium()" style="flex: 1.5; background: linear-gradient(135deg, var(--accent-primary) 0%, #6d28d9 100%);">
+                    <i data-lucide="zap"></i> Sở Hữu Ngay Chỉ 50k
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer>
         <div class="container">
